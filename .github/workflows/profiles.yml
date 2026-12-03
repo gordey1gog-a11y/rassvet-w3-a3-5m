@@ -1,0 +1,51 @@
+name: Five-minute turning point profiles
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        run: |
+          python - <<'PY'
+          import json, os
+          with open('profile_jobs.json') as f: spec=json.load(f)
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f: print('matrix='+json.dumps({'include':[{'coin':coin,'fixed':any(mode=='canonical' for _,mode in years)} for coin,years in spec.items()]}),file=f)
+          PY
+  profiles:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      max-parallel: 4
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      OMP_NUM_THREADS: 1
+      OPENBLAS_NUM_THREADS: 1
+      COIN: ${{ matrix.coin }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip -q install numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 numba==0.61.2 pyarrow==19.0.1 requests
+      - if: matrix.fixed
+        run: gh run download 47019496619 --pattern "${COIN}_*" -D input/catalogue
+      - run: gh run download 47029128042 --pattern "${COIN}_*" -D input/native
+      - run: python profile_turns.py "$COIN"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: profile_${{ matrix.coin }}
+          path: profiles/
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 3
