@@ -1,0 +1,49 @@
+name: Sealed 5m catalogue
+on:
+  workflow_dispatch:
+    inputs:
+      batch:
+        description: Batch identifier
+        required: true
+        default: first
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.build.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: build
+        env:
+          BATCH: ${{ inputs.batch }}
+        run: |
+          python - <<'PY'
+          import json, os
+          with open('jobs.json') as f: jobs=json.load(f)[os.environ['BATCH']]
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f: print('matrix='+json.dumps({'include':jobs}),file=f)
+          PY
+  features:
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      OMP_NUM_THREADS: 1
+      OPENBLAS_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip -q install numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 numba==0.61.2 pyarrow==19.0.1 requests
+      - run: python runner.py ${{ matrix.coin }} ${{ matrix.year }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.coin }}_${{ matrix.year }}
+          path: output/
+          compression-level: 0
+          retention-days: 2

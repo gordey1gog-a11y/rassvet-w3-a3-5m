@@ -1,0 +1,590 @@
+{
+ "first": [
+  {
+   "coin": "BTCUSDT",
+   "year": 2020
+  },
+  {
+   "coin": "BTCUSDT",
+   "year": 2021
+  },
+  {
+   "coin": "BTCUSDT",
+   "year": 2022
+  },
+  {
+   "coin": "BTCUSDT",
+   "year": 2023
+  },
+  {
+   "coin": "BTCUSDT",
+   "year": 2024
+  },
+  {
+   "coin": "BTCUSDT",
+   "year": 2025
+  },
+  {
+   "coin": "ETHUSDT",
+   "year": 2020
+  },
+  {
+   "coin": "ETHUSDT",
+   "year": 2021
+  },
+  {
+   "coin": "ETHUSDT",
+   "year": 2022
+  },
+  {
+   "coin": "ETHUSDT",
+   "year": 2023
+  },
+  {
+   "coin": "ETHUSDT",
+   "year": 2024
+  },
+  {
+   "coin": "ETHUSDT",
+   "year": 2025
+  },
+  {
+   "coin": "SOLUSDT",
+   "year": 2020
+  },
+  {
+   "coin": "SOLUSDT",
+   "year": 2021
+  },
+  {
+   "coin": "SOLUSDT",
+   "year": 2022
+  },
+  {
+   "coin": "SOLUSDT",
+   "year": 2023
+  },
+  {
+   "coin": "SOLUSDT",
+   "year": 2024
+  },
+  {
+   "coin": "SOLUSDT",
+   "year": 2025
+  },
+  {
+   "coin": "XRPUSDT",
+   "year": 2020
+  },
+  {
+   "coin": "XRPUSDT",
+   "year": 2021
+  },
+  {
+   "coin": "XRPUSDT",
+   "year": 2022
+  },
+  {
+   "coin": "XRPUSDT",
+   "year": 2023
+  },
+  {
+   "coin": "XRPUSDT",
+   "year": 2024
+  },
+  {
+   "coin": "XRPUSDT",
+   "year": 2025
+  },
+  {
+   "coin": "TRXUSDT",
+   "year": 2020
+  },
+  {
+   "coin": "TRXUSDT",
+   "year": 2021
+  },
+  {
+   "coin": "TRXUSDT",
+   "year": 2022
+  },
+  {
+   "coin": "TRXUSDT",
+   "year": 2023
+  },
+  {
+   "coin": "TRXUSDT",
+   "year": 2024
+  },
+  {
+   "coin": "TRXUSDT",
+   "year": 2025
+  },
+  {
+   "coin": "LINKUSDT",
+   "year": 2020
+  },
+  {
+   "coin": "LINKUSDT",
+   "year": 2021
+  },
+  {
+   "coin": "LINKUSDT",
+   "year": 2022
+  },
+  {
+   "coin": "LINKUSDT",
+   "year": 2023
+  },
+  {
+   "coin": "LINKUSDT",
+   "year": 2024
+  },
+  {
+   "coin": "LINKUSDT",
+   "year": 2025
+  },
+  {
+   "coin": "ZECUSDT",
+   "year": 2020
+  },
+  {
+   "coin": "ZECUSDT",
+   "year": 2021
+  },
+  {
+   "coin": "ZECUSDT",
+   "year": 2022
+  },
+  {
+   "coin": "ZECUSDT",
+   "year": 2023
+  },
+  {
+   "coin": "ZECUSDT",
+   "year": 2024
+  },
+  {
+   "coin": "ZECUSDT",
+   "year": 2025
+  },
+  {
+   "coin": "BNBUSDT",
+   "year": 2020
+  },
+  {
+   "coin": "BNBUSDT",
+   "year": 2021
+  },
+  {
+   "coin": "BNBUSDT",
+   "year": 2022
+  },
+  {
+   "coin": "BNBUSDT",
+   "year": 2023
+  },
+  {
+   "coin": "BNBUSDT",
+   "year": 2024
+  },
+  {
+   "coin": "BNBUSDT",
+   "year": 2025
+  },
+  {
+   "coin": "DOGEUSDT",
+   "year": 2020
+  },
+  {
+   "coin": "DOGEUSDT",
+   "year": 2021
+  },
+  {
+   "coin": "DOGEUSDT",
+   "year": 2022
+  },
+  {
+   "coin": "DOGEUSDT",
+   "year": 2023
+  },
+  {
+   "coin": "DOGEUSDT",
+   "year": 2024
+  },
+  {
+   "coin": "DOGEUSDT",
+   "year": 2025
+  },
+  {
+   "coin": "SUIUSDT",
+   "year": 2023
+  },
+  {
+   "coin": "SUIUSDT",
+   "year": 2024
+  },
+  {
+   "coin": "SUIUSDT",
+   "year": 2025
+  },
+  {
+   "coin": "1000PEPEUSDT",
+   "year": 2023
+  },
+  {
+   "coin": "1000PEPEUSDT",
+   "year": 2024
+  },
+  {
+   "coin": "1000PEPEUSDT",
+   "year": 2025
+  },
+  {
+   "coin": "WLDUSDT",
+   "year": 2023
+  },
+  {
+   "coin": "WLDUSDT",
+   "year": 2024
+  },
+  {
+   "coin": "WLDUSDT",
+   "year": 2025
+  },
+  {
+   "coin": "ORDIUSDT",
+   "year": 2023
+  },
+  {
+   "coin": "ORDIUSDT",
+   "year": 2024
+  },
+  {
+   "coin": "ORDIUSDT",
+   "year": 2025
+  },
+  {
+   "coin": "1000BONKUSDT",
+   "year": 2023
+  },
+  {
+   "coin": "1000BONKUSDT",
+   "year": 2024
+  },
+  {
+   "coin": "1000BONKUSDT",
+   "year": 2025
+  },
+  {
+   "coin": "WIFUSDT",
+   "year": 2024
+  },
+  {
+   "coin": "WIFUSDT",
+   "year": 2025
+  },
+  {
+   "coin": "ENAUSDT",
+   "year": 2024
+  },
+  {
+   "coin": "ENAUSDT",
+   "year": 2025
+  }
+ ],
+ "all": [
+  {
+   "coin": "BTCUSDT",
+   "year": 2020
+  },
+  {
+   "coin": "BTCUSDT",
+   "year": 2021
+  },
+  {
+   "coin": "BTCUSDT",
+   "year": 2022
+  },
+  {
+   "coin": "BTCUSDT",
+   "year": 2023
+  },
+  {
+   "coin": "BTCUSDT",
+   "year": 2024
+  },
+  {
+   "coin": "BTCUSDT",
+   "year": 2025
+  },
+  {
+   "coin": "ETHUSDT",
+   "year": 2020
+  },
+  {
+   "coin": "ETHUSDT",
+   "year": 2021
+  },
+  {
+   "coin": "ETHUSDT",
+   "year": 2022
+  },
+  {
+   "coin": "ETHUSDT",
+   "year": 2023
+  },
+  {
+   "coin": "ETHUSDT",
+   "year": 2024
+  },
+  {
+   "coin": "ETHUSDT",
+   "year": 2025
+  },
+  {
+   "coin": "SOLUSDT",
+   "year": 2020
+  },
+  {
+   "coin": "SOLUSDT",
+   "year": 2021
+  },
+  {
+   "coin": "SOLUSDT",
+   "year": 2022
+  },
+  {
+   "coin": "SOLUSDT",
+   "year": 2023
+  },
+  {
+   "coin": "SOLUSDT",
+   "year": 2024
+  },
+  {
+   "coin": "SOLUSDT",
+   "year": 2025
+  },
+  {
+   "coin": "XRPUSDT",
+   "year": 2020
+  },
+  {
+   "coin": "XRPUSDT",
+   "year": 2021
+  },
+  {
+   "coin": "XRPUSDT",
+   "year": 2022
+  },
+  {
+   "coin": "XRPUSDT",
+   "year": 2023
+  },
+  {
+   "coin": "XRPUSDT",
+   "year": 2024
+  },
+  {
+   "coin": "XRPUSDT",
+   "year": 2025
+  },
+  {
+   "coin": "TRXUSDT",
+   "year": 2020
+  },
+  {
+   "coin": "TRXUSDT",
+   "year": 2021
+  },
+  {
+   "coin": "TRXUSDT",
+   "year": 2022
+  },
+  {
+   "coin": "TRXUSDT",
+   "year": 2023
+  },
+  {
+   "coin": "TRXUSDT",
+   "year": 2024
+  },
+  {
+   "coin": "TRXUSDT",
+   "year": 2025
+  },
+  {
+   "coin": "LINKUSDT",
+   "year": 2020
+  },
+  {
+   "coin": "LINKUSDT",
+   "year": 2021
+  },
+  {
+   "coin": "LINKUSDT",
+   "year": 2022
+  },
+  {
+   "coin": "LINKUSDT",
+   "year": 2023
+  },
+  {
+   "coin": "LINKUSDT",
+   "year": 2024
+  },
+  {
+   "coin": "LINKUSDT",
+   "year": 2025
+  },
+  {
+   "coin": "ZECUSDT",
+   "year": 2020
+  },
+  {
+   "coin": "ZECUSDT",
+   "year": 2021
+  },
+  {
+   "coin": "ZECUSDT",
+   "year": 2022
+  },
+  {
+   "coin": "ZECUSDT",
+   "year": 2023
+  },
+  {
+   "coin": "ZECUSDT",
+   "year": 2024
+  },
+  {
+   "coin": "ZECUSDT",
+   "year": 2025
+  },
+  {
+   "coin": "BNBUSDT",
+   "year": 2020
+  },
+  {
+   "coin": "BNBUSDT",
+   "year": 2021
+  },
+  {
+   "coin": "BNBUSDT",
+   "year": 2022
+  },
+  {
+   "coin": "BNBUSDT",
+   "year": 2023
+  },
+  {
+   "coin": "BNBUSDT",
+   "year": 2024
+  },
+  {
+   "coin": "BNBUSDT",
+   "year": 2025
+  },
+  {
+   "coin": "DOGEUSDT",
+   "year": 2020
+  },
+  {
+   "coin": "DOGEUSDT",
+   "year": 2021
+  },
+  {
+   "coin": "DOGEUSDT",
+   "year": 2022
+  },
+  {
+   "coin": "DOGEUSDT",
+   "year": 2023
+  },
+  {
+   "coin": "DOGEUSDT",
+   "year": 2024
+  },
+  {
+   "coin": "DOGEUSDT",
+   "year": 2025
+  },
+  {
+   "coin": "SUIUSDT",
+   "year": 2023
+  },
+  {
+   "coin": "SUIUSDT",
+   "year": 2024
+  },
+  {
+   "coin": "SUIUSDT",
+   "year": 2025
+  },
+  {
+   "coin": "1000PEPEUSDT",
+   "year": 2023
+  },
+  {
+   "coin": "1000PEPEUSDT",
+   "year": 2024
+  },
+  {
+   "coin": "1000PEPEUSDT",
+   "year": 2025
+  },
+  {
+   "coin": "WLDUSDT",
+   "year": 2023
+  },
+  {
+   "coin": "WLDUSDT",
+   "year": 2024
+  },
+  {
+   "coin": "WLDUSDT",
+   "year": 2025
+  },
+  {
+   "coin": "ORDIUSDT",
+   "year": 2023
+  },
+  {
+   "coin": "ORDIUSDT",
+   "year": 2024
+  },
+  {
+   "coin": "ORDIUSDT",
+   "year": 2025
+  },
+  {
+   "coin": "1000BONKUSDT",
+   "year": 2023
+  },
+  {
+   "coin": "1000BONKUSDT",
+   "year": 2024
+  },
+  {
+   "coin": "1000BONKUSDT",
+   "year": 2025
+  },
+  {
+   "coin": "WIFUSDT",
+   "year": 2024
+  },
+  {
+   "coin": "WIFUSDT",
+   "year": 2025
+  },
+  {
+   "coin": "ENAUSDT",
+   "year": 2024
+  },
+  {
+   "coin": "ENAUSDT",
+   "year": 2025
+  }
+ ]
+}
