@@ -44,6 +44,15 @@ jobs:
           path: base/
           compression-level: 0
           retention-days: 3
+      - if: matrix.coin == 'BTCUSDT' || matrix.coin == 'ETHUSDT'
+        run: python prehistory_features.py "$COIN"
+      - uses: actions/upload-artifact@v4
+        if: matrix.coin == 'BTCUSDT' || matrix.coin == 'ETHUSDT'
+        with:
+          name: early_${{ matrix.coin }}
+          path: input/prehistory/
+          compression-level: 0
+          retention-days: 3
   profiles:
     needs: [plan, base]
     if: always() && needs.plan.result == 'success'
@@ -67,6 +76,8 @@ jobs:
       - if: matrix.fixed
         run: gh run download 47019496619 --pattern "${COIN}_*" -D input/catalogue
       - run: gh run download 47029128042 --pattern "${COIN}_*" -D input/native
+      - if: matrix.coin == 'BTCUSDT' || matrix.coin == 'ETHUSDT'
+        run: gh run download "$GITHUB_RUN_ID" --name "early_${COIN}" -D input/prehistory
       - run: python profile_turns.py "$COIN"
       - uses: actions/upload-artifact@v4
         if: always()

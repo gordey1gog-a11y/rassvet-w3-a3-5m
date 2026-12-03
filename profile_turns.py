@@ -152,7 +152,7 @@ def run(sym):
     assert set(bars_files)==set(cats)==set(canon),(sym,set(bars_files),set(cats),set(canon))
     bars=pd.concat([pd.read_parquet(p).reset_index() for p in bars_files.values()],ignore_index=True)
     early=Path('prefix')/f'{sym}_2019.parquet'
-    if early.exists():
+    if early.exists() and 2019 not in bars_files:
         from prefix_verify import verify
         prefix=pd.read_parquet(early)
         verify(sym,prefix)
