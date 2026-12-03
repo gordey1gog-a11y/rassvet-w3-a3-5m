@@ -78,6 +78,17 @@ jobs:
       - run: gh run download 47029128042 --pattern "${COIN}_*" -D input/native
       - if: matrix.coin == 'BTCUSDT' || matrix.coin == 'ETHUSDT'
         run: gh run download "$GITHUB_RUN_ID" --name "early_${COIN}" -D input/prehistory
+      - name: Recompute two seeded raw prefixes
+        continue-on-error: true
+        run: python raw_prefix_probe.py "$COIN"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: probes_${{ matrix.coin }}
+          path: probes/
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 3
       - run: python profile_turns.py "$COIN"
       - uses: actions/upload-artifact@v4
         if: always()
