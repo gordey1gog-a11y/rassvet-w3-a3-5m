@@ -92,12 +92,12 @@ def run(sym,year):
     bars.index=pd.to_datetime(bars.index+1,unit='ms',utc=True)
     use=bars.index[years==year]
     cols=study_features.feature_frame(bars,'5m',context=context,sample_index=use)
-    # Legacy calendar-profile code can include the current day's future during its final bar.
-    # It is recomputed locally with actual close-stamped previous-period levels.
+    # Exchange close stamps determine the prior period in the local level pass.
+    # The legacy right boundary assigns the midnight-ending bar to the new period.
     delta=2*bars.taker_buy_volume-bars.volume
     cols=cols.drop(columns=['F_5m__CVD__segment_base'],errors='ignore')
     for n in (12,72,288):
-        cols[f'F_5m__CVD__window{n}']=delta.rolling(n).sum().reindex(use).astype('float32')
+        cols[f'F_5m__CVD__window{n}']=delta.groupby(bars.index.to_series().diff().ne(pd.Timedelta(minutes=5)).cumsum()).transform(lambda x:x.rolling(n).sum()).reindex(use).astype('float32')
     cols.index=pd.Index((cols.index.as_unit('ms').asi8-1),name='ts')
     assert cols.index.max()<=SEAL
     by_family={}

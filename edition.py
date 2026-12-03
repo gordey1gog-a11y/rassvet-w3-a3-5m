@@ -10,15 +10,14 @@ import runner
 from source import FIELDS, SEAL
 from canonical_factors import shared_factors
 archive_original=runner.archived
-def minute_frame(path):
-    with zipfile.ZipFile(path) as z, z.open(z.namelist()[0]) as h:
-        df=pd.read_csv(h,header=None,names=FIELDS,low_memory=False)
-    vals=pd.to_numeric(df.open_time,errors='coerce')
-    if vals.isna().any(): assert vals.isna().sum()==1 and vals.isna().iloc[0]
-    df=df.loc[vals.notna(),['close_time','close','high','low','volume','quote_volume']].apply(pd.to_numeric)
-    assert df.close_time.max()<=SEAL
-    df.index=pd.to_datetime(df.pop('close_time'),unit='ms',utc=True)
-    return df
+def minute_frame(path,period):
+    from source import iter_minutes
+    parts=[]
+    for chunk in iter_minutes(path,period):
+        df=chunk[['close_time','close','high','low','volume','quote_volume']].copy()
+        df.index=pd.to_datetime(df.pop('close_time'),unit='ms',utc=True)
+        parts.append(df)
+    return pd.concat(parts)
 def main(sym,year,scope):
     runner.OUT.mkdir(exist_ok=True)
     runner.CACHE.mkdir(exist_ok=True)
@@ -47,7 +46,7 @@ def main(sym,year,scope):
         runner.fetch(url+'.CHECKSUM',ck,False)
         runner.fetch(url,path,False)
         with path.open('rb') as h: assert hashlib.file_digest(h,'sha256').hexdigest()==ck.read_text().split()[0].lower()
-        df=minute_frame(path)
+        df=minute_frame(path,p)
         bars=runner.read_bars(path,p)
         path.unlink()
         ck.unlink()
